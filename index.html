@@ -6,6 +6,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>MQTT Testing 2</title>
   </head>
+  <link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+<script type="module">
+	import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+
+	createChat({
+		webhookUrl: 'http://localhost:5678/webhook/285e5d0b-ffcf-44e8-a80c-0683966b78a4/chat',
+    initialMessages: ['হ্যালো! আমি Froppy AI। কী সাহায্য করতে পারি?'],  // কাস্টম ওপেনিং মেসেজ
+	});
+</script>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>

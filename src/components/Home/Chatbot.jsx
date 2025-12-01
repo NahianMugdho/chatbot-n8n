@@ -11,29 +11,35 @@ const ChatBot = () => {
     setMessages((prev) => [...prev, userMsg]);
 
     try {
-      const response = await fetch("http://localhost:5678/webhook/ultra-x-sake2", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: input }),
-      });
+  const response = await fetch("http://localhost:5678/webhook/285e5d0b-ffcf-44e8-a80c-0683966b78a4", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ message: input }),
+  });
 
-      const data = await response.json();
+  const data = await response.json();
 
-      const botReply = data.output
-        ?.replace(/```json|```/g, "")            
-        ?.trim();
+  let reply = data.output;
 
-      const replyObj = JSON.parse(botReply);
+  // Clean JSON-like wrapper
+  // reply = reply
+  //   .replace(/^{\s*"reply"\s*:\s*"/, "")
+  //   .replace(/"}\s*$/, "");
+  // Remove starting { "reply": "
+reply = reply.replace(/^\s*\{\s*"reply"\s*:\s*"/, "");
 
-      const botMsg = { sender: "bot", text: replyObj.reply };
-      setMessages((prev) => [...prev, botMsg]);
+// Remove ending " }
+reply = reply.replace(/"\s*\}\s*$/, "");
 
-    } catch (err) {
-      setMessages((prev) => [
-        ...prev,
-        { sender: "bot", text: "Error connecting to chatbot." },
-      ]);
-    }
+  setMessages((prev) => [...prev, { sender: "bot", text: reply }]);
+
+} catch (err) {
+  setMessages((prev) => [
+    ...prev,
+    { sender: "bot", text: "Error connecting to chatbot." },
+  ]);
+}
+
 
     setInput("");
   };
